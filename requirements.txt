@@ -1,0 +1,14 @@
+langgraph
+langchain
+langchain-core
+langchain-community
+chromadb
+sentence-transformers
+neo4j
+scikit-learn
+pandas
+joblib
+python-dotenv
+pydantic
+streamlit
+# add your LLM provider package, e.g. langchain-google-genai or langchain-groq

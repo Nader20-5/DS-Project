@@ -1,2 +1,20 @@
-# DS-Project
-Credit Risk Assessment Assistant is a LangGraph-powered agent that helps users understand their credit risk and lending requirements. It dynamically chooses between an ML classifier (risk prediction, what-if scenarios), ChromaDB (policy search), and Neo4j (loan products, conditions, documents) in up to five iterations, giving grounded answers.
+# Credit Risk Assessment Assistant
+
+LangGraph agent with three tools: ML classifier, ChromaDB (RAG), Neo4j (graph).
+
+## Setup
+1. `python -m venv .venv && source .venv/bin/activate`
+2. `pip install -r requirements.txt`
+3. Copy `.env.example` to `.env` and fill in the values.
+
+## Run order
+1. `python scripts/train_model.py`
+2. `python scripts/build_chroma.py`
+3. `python scripts/setup_neo4j.py`
+4. `python app.py`
+
+## Architecture
+(TODO: add diagram)
+
+## Test logs
+See `tests/test_logs/`.
