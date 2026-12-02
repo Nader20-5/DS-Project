@@ -1,0 +1,18 @@
+{
+  "scenario": "scenario_2_missing_data",
+  "mode": "harness (agent=stub)",
+  "timestamp": "2026-12-02T17:11:11+02:00",
+  "user_input": "Can you assess my credit risk for a 50000 personal loan?",
+  "final_answer": "Please provide your age, annual income, employment years, and whether you had a previous default.",
+  "iterations_used": 1,
+  "logs": [
+    {
+      "iteration": 1,
+      "reasoning": "Missing age, income, employment_years, previous_default",
+      "action": "ask_user",
+      "tool_input": null,
+      "tool_output": null,
+      "timestamp": "2026-12-02T17:11:11+02:00"
+    }
+  ]
+}

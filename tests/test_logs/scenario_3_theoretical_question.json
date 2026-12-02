@@ -1,0 +1,39 @@
+{
+  "scenario": "scenario_3_theoretical_question",
+  "mode": "harness (rag/agent=stub)",
+  "timestamp": "2026-12-02T17:11:11+02:00",
+  "user_input": "How can I reduce my debt-to-income ratio?",
+  "final_answer": "You can lower DTI by paying down existing balances or increasing verifiable income. Advisory only.",
+  "iterations_used": 2,
+  "logs": [
+    {
+      "iteration": 1,
+      "reasoning": "Search DTI reduction guidance",
+      "action": "search_lending_policies",
+      "tool_input": {
+        "query": "how to reduce debt to income ratio",
+        "k": 3
+      },
+      "tool_output": {
+        "status": "ok",
+        "query": "how to reduce debt to income ratio",
+        "results": [
+          {
+            "text": "Pay down existing debt or increase verifiable income.",
+            "source": "dti_explained.txt",
+            "score": 0.86
+          }
+        ]
+      },
+      "timestamp": "2026-12-02T17:11:11+02:00"
+    },
+    {
+      "iteration": 2,
+      "reasoning": "Summarize policy guidance",
+      "action": "final_answer",
+      "tool_input": null,
+      "tool_output": null,
+      "timestamp": "2026-12-02T17:11:11+02:00"
+    }
+  ]
+}

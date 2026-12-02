@@ -1,0 +1,38 @@
+{
+  "scenario": "scenario_6_unknown_loan_product",
+  "mode": "harness (graph/agent=stub)",
+  "timestamp": "2026-12-02T17:11:11+02:00",
+  "user_input": "What documents are required for a Car Loan?",
+  "final_answer": "Car Loan is not available. Supported: Personal Loan, Secured Loan, SME Business Loan, Education Loan.",
+  "iterations_used": 2,
+  "logs": [
+    {
+      "iteration": 1,
+      "reasoning": "Query Car Loan documents",
+      "action": "query_loan_graph",
+      "tool_input": {
+        "loan_product": "Car Loan",
+        "question_type": "documents"
+      },
+      "tool_output": {
+        "status": "error",
+        "message": "Unknown loan_product 'Car Loan'.",
+        "available_loan_products": [
+          "Personal Loan",
+          "Secured Loan",
+          "SME Business Loan",
+          "Education Loan"
+        ]
+      },
+      "timestamp": "2026-12-02T17:11:11+02:00"
+    },
+    {
+      "iteration": 2,
+      "reasoning": "Report available loan products",
+      "action": "final_answer",
+      "tool_input": null,
+      "tool_output": null,
+      "timestamp": "2026-12-02T17:11:11+02:00"
+    }
+  ]
+}
