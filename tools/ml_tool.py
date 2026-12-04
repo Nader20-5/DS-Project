@@ -34,6 +34,7 @@ def predict_credit_risk(
     loan_intent: str,
     previous_default: bool,
 ) -> dict:
+    """Predict borrower credit risk category and default probability using the trained ML model."""
     try:
         # 1. التحقق من صحة المدخلات حسب الـ Contract
         if isinstance(age, bool) or not isinstance(age, int) or not (18 <= age <= 100):

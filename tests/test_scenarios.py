@@ -1,5 +1,3 @@
-"""Member 6: Simple tests for logger, CLI, ML tool, and the 6 scenario logs."""
-
 import json
 import os
 import sys

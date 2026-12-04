@@ -1,5 +1,3 @@
-"""Member 6: Run the 6 CONTRACTS.md test scenarios and save logs to tests/test_logs/."""
-
 import os
 import sys
 

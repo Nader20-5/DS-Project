@@ -3,6 +3,7 @@ import json
 import os
 from datetime import datetime
 
+from dotenv import load_dotenv
 from langchain_core.messages import SystemMessage, ToolMessage
 from langgraph.graph import END, START, StateGraph
 
@@ -32,6 +33,7 @@ except ImportError:
         return {"status": "error", "message": "graph_tool not implemented yet."}
 
 # Members 4: Configuration
+load_dotenv()
 MAX_ITERATIONS = 5
 OLLAMA_MODEL = os.getenv("LLM_MODEL", "llama3.1")
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
@@ -74,7 +76,12 @@ def llm_node(state: AgentState):
 
     if not getattr(response, "tool_calls", None):
         content_text = str(getattr(response, "content", ""))
-        action = "ask_user" if "?" in content_text else "final_answer"
+        if next_iteration >= MAX_ITERATIONS:
+            action = "final_answer"
+        elif "?" in content_text or "؟" in content_text:
+            action = "ask_user"
+        else:
+            action = "final_answer"
         tool_logs.append(
             create_log_entry(
                 iteration=next_iteration,
