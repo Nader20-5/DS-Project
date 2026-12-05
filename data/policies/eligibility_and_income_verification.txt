@@ -1,0 +1,14 @@
+Borrower Eligibility and Income Verification Standards
+
+Age and Legal Capacity
+All loan applicants must be at least 18 years of age and possess valid government-issued identification. For unsecured lending, the borrower's age at loan maturity should typically not exceed 65 years (or 70 years for secured facilities).
+
+Employment Tenure and Stability
+- Salaried Employees: A minimum of 6 months to 1 year of continuous employment with the current employer is recommended, and applicants should have completed any probationary period. Longer employment tenure (3+ years) lowers assessed credit risk.
+- Self-Employed and Business Owners: A minimum of 2 years of continuous business operation supported by tax filings, commercial registration, and 6 to 12 months of business bank statements is required.
+
+Income Verification Requirements
+Only verifiable, recurring annual income is considered in affordability and Loan-to-Income calculations.
+- Acceptable income proof includes recent salary statements (last 3 months), an official employment and salary verification letter, bank statements showing regular payroll deposits, or audited financial statements for business applicants.
+- Monthly salary must be converted to annual income (monthly salary x 12) when evaluating annual income thresholds and Loan-to-Income ratios.
+- Unverified cash income or irregular one-time windfalls cannot be counted toward qualifying annual income.

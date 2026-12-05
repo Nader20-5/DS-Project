@@ -1,0 +1,13 @@
+Personal, Medical, Debt Consolidation, and Home Improvement Loan Policies
+
+Personal Loan Overview
+A Personal Loan is an unsecured installment facility designed for general personal expenses, home improvement, debt consolidation, or unexpected medical costs. Because no collateral is pledged, approval depends heavily on borrower age, verifiable annual income, employment stability, Loan-to-Income ratio, and credit history.
+
+Medical Loan Considerations
+Medical financing requests (loan intent: MEDICAL) require clear documentation of expected treatment costs, hospital estimates, or medical invoices when evaluated under standard underwriting. For applicants with lower income, short employment tenure, or a previous default, high unsecured medical loan requests may receive a Medium or High risk rating. In such cases, borrowers are advised to reduce the financed amount via partial upfront payment or explore a Secured Loan alternative if liquid assets are available.
+
+Debt Consolidation Guidelines
+When a borrower applies for debt consolidation (loan intent: DEBTCONSOLIDATION), the goal is to combine multiple high-interest obligations into a single fixed monthly installment. Underwriting verifies existing account balances and ensures the consolidated payment lowers the borrower's overall monthly debt burden rather than adding new net debt.
+
+Home Improvement Guidelines
+Home improvement financing (loan intent: HOMEIMPROVEMENT) supports property renovation or essential repairs. Higher loan amounts relative to annual income increase default risk; keeping the Loan-to-Income ratio below 0.35 improves affordability and reduces risk classification.

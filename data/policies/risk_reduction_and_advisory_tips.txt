@@ -1,0 +1,17 @@
+Credit Risk Reduction and Responsible Borrowing Tips
+
+Understanding Risk Categories
+Advisory risk assessments categorize applications into three bands based on estimated default probability:
+- Low Risk (default probability < 0.35): Favorable profile relative to historical lending data, though formal underwriting checks still apply.
+- Medium Risk (0.35 <= default probability <= 0.65): Borderline profile where loan terms, amount, or supporting documentation may need adjustment.
+- High Risk (default probability > 0.65): Elevated likelihood of repayment difficulty; borrowers should take corrective steps before applying for unsecured credit.
+
+Practical Steps to Lower Credit Risk Before Applying
+1. Lower the Loan-to-Income Ratio: Request only the minimum amount needed. Reducing the requested loan amount directly decreases monthly repayment pressure and improves risk scores.
+2. Build Employment Continuity: Waiting until you have at least 1 to 2 years in your current role strengthens income stability indicators.
+3. Maintain Clean Repayment History: Pay all existing bills, credit cards, and installments on time; avoid any late payments or defaults.
+4. Keep Credit Utilization Low: Aim to use less than 30% of available revolving credit limits before submitting a loan application.
+5. Prepare Complete Documentation: Having national ID, salary statements, bank statements, and settlement letters ready prevents processing delays and demonstrates financial transparency.
+
+Advisory Disclaimer
+Automated credit risk estimates and lending policy summaries are educational advisory tools only and do not represent a formal bank credit approval or rejection decision.
