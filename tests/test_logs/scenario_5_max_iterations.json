@@ -1,8 +1,8 @@
 {
   "scenario": "scenario_5_max_iterations",
-  "mode": "harness (ml_tool=real, rag/graph/agent=stub)",
-  "timestamp": "2026-12-02T17:11:11+02:00",
-  "user_input": "Check my medical loan risk (age 28, income 60000, emp 1, loan 25000, default true) and all SME/Personal policies and alternatives.",
+  "mode": "tools_direct (agent=unavailable)",
+  "timestamp": "2026-12-06T16:59:00+02:00",
+  "user_input": "Check my medical loan risk (age 28, income 60000, emp 1, loan 25000, default true) and all SME/Personal policies.",
   "final_answer": "Found: Risk is High (0.81). Unresolved: SME alternatives. Advisory only.",
   "iterations_used": 5,
   "logs": [
@@ -32,7 +32,7 @@
           "previous_default": true
         }
       },
-      "timestamp": "2026-12-02T17:11:11+02:00"
+      "timestamp": "2026-12-06T16:59:00+02:00"
     },
     {
       "iteration": 2,
@@ -43,12 +43,10 @@
         "question_type": "policies"
       },
       "tool_output": {
-        "status": "ok",
-        "loan_product": "Personal Loan",
-        "question_type": "policies",
-        "results": []
+        "status": "error",
+        "message": "Graph database unavailable"
       },
-      "timestamp": "2026-12-02T17:11:11+02:00"
+      "timestamp": "2026-12-06T16:59:00+02:00"
     },
     {
       "iteration": 3,
@@ -59,12 +57,10 @@
         "question_type": "requirements"
       },
       "tool_output": {
-        "status": "ok",
-        "loan_product": "Personal Loan",
-        "question_type": "requirements",
-        "results": []
+        "status": "error",
+        "message": "Graph database unavailable"
       },
-      "timestamp": "2026-12-02T17:11:11+02:00"
+      "timestamp": "2026-12-06T16:59:00+02:00"
     },
     {
       "iteration": 4,
@@ -77,9 +73,25 @@
       "tool_output": {
         "status": "ok",
         "query": "medical loan previous default",
-        "results": []
+        "results": [
+          {
+            "text": "Personal, Medical, Debt Consolidation, and Home Improvement Loan Policies\nhistory.\n\nMedical Loan Considerations\nMedical financing requests (loan intent: MEDICAL) require clear documentation of expected treatment costs, hospital estimates, or medical invoices when evaluated under standard underwriting. For applicants with lower income, short employment tenure, or a previous default, high unsecured medical loan requests may receive a Medium or High risk rating. In such cases, borrowers are advised to reduce the financed amount via partial upfront payment or explore a",
+            "source": "personal_and_medical_loans.txt",
+            "score": 0.6514
+          },
+          {
+            "text": "Previous Default and Credit History Policy\nand Rehabilitation Guidelines\n- Unsettled Defaults: Borrowers with active, unresolved defaults or ongoing collections are generally ineligible for unsecured Personal Loans or SME Business Loans until arrears are settled in full.\n- Settled Defaults: Once an overdue obligation has been fully paid, borrowers should obtain an official Clearance Letter or Settlement Receipt from the previous lender and maintain at least 12 months of clean, on-time payments on all active accounts before reapplying",
+            "source": "previous_default_policy.txt",
+            "score": 0.5814
+          },
+          {
+            "text": "Previous Default and Credit History Policy\n\nImpact of a Previous Default\nA previous default on file indicates past non-payment or severe delinquency on a credit obligation and is one of the strongest predictors of elevated default probability. When a borrower reports a previous default, automated risk assessment models classify the application at higher risk even if current income appears sufficient.\n\nCooling-Off and Rehabilitation Guidelines\n- Unsettled Defaults: Borrowers with active,",
+            "source": "previous_default_policy.txt",
+            "score": 0.5537
+          }
+        ]
       },
-      "timestamp": "2026-12-02T17:11:11+02:00"
+      "timestamp": "2026-12-06T16:59:00+02:00"
     },
     {
       "iteration": 5,
@@ -87,7 +99,7 @@
       "action": "final_answer",
       "tool_input": null,
       "tool_output": null,
-      "timestamp": "2026-12-02T17:11:11+02:00"
+      "timestamp": "2026-12-06T16:59:00+02:00"
     }
   ]
 }

@@ -1,3 +1,5 @@
+"""Member 6: Tests for logger, CLI, ML tool, and the 6 contract scenarios."""
+
 import json
 import os
 import sys

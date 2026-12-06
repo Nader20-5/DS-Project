@@ -67,14 +67,25 @@ def query_loan_graph(loan_product: str, question_type: str) -> dict:
     Returns:
         A dict matching CONTRACTS.md Section 4 part 3, never raising exceptions.
     """
-    if not isinstance(loan_product, str) or loan_product not in AVAILABLE_LOAN_PRODUCTS:
+    normalized_product = (
+        next(
+            (p for p in AVAILABLE_LOAN_PRODUCTS if p.lower() == loan_product.strip().lower()),
+            None,
+        )
+        if isinstance(loan_product, str)
+        else None
+    )
+    if normalized_product is None:
         return {
             "status": "error",
             "message": f"Unknown loan_product '{loan_product}'.",
             "available_loan_products": AVAILABLE_LOAN_PRODUCTS,
         }
 
-    if not isinstance(question_type, str) or question_type not in ALLOWED_QUESTION_TYPES:
+    normalized_question = (
+        question_type.strip().lower() if isinstance(question_type, str) else None
+    )
+    if normalized_question not in ALLOWED_QUESTION_TYPES:
         return {
             "status": "error",
             "message": (
@@ -95,10 +106,10 @@ def query_loan_graph(loan_product: str, question_type: str) -> dict:
         if not password:
             return {"status": "error", "message": "Graph database unavailable"}
 
-        cypher = CYPHER_QUERIES[question_type]
+        cypher = CYPHER_QUERIES[normalized_question]
         with GraphDatabase.driver(uri, auth=(user, password)) as driver:
             with driver.session() as session:
-                records = session.run(cypher, loan_product=loan_product)
+                records = session.run(cypher, loan_product=normalized_product)
                 results = [
                     {"item": record["item"], "detail": record["detail"]}
                     for record in records
@@ -106,8 +117,8 @@ def query_loan_graph(loan_product: str, question_type: str) -> dict:
 
         return {
             "status": "ok",
-            "loan_product": loan_product,
-            "question_type": question_type,
+            "loan_product": normalized_product,
+            "question_type": normalized_question,
             "results": results,
         }
     except Exception:

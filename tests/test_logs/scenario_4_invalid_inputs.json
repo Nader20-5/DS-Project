@@ -1,14 +1,14 @@
 {
   "scenario": "scenario_4_invalid_inputs",
-  "mode": "harness (ml_tool=real, agent=stub)",
-  "timestamp": "2026-12-02T17:11:11+02:00",
+  "mode": "tools_direct (agent=unavailable)",
+  "timestamp": "2026-12-06T16:59:00+02:00",
   "user_input": "Check risk: age 30, income 0, employment 3 years, loan 50000, intent CAR, default false.",
   "final_answer": "Error: annual_income must be > 0. Please provide valid values.",
   "iterations_used": 2,
   "logs": [
     {
       "iteration": 1,
-      "reasoning": "Validate inputs",
+      "reasoning": "Validate borrower inputs",
       "action": "predict_credit_risk",
       "tool_input": {
         "age": 30,
@@ -22,7 +22,7 @@
         "status": "error",
         "message": "annual_income must be > 0"
       },
-      "timestamp": "2026-12-02T17:11:11+02:00"
+      "timestamp": "2026-12-06T16:59:00+02:00"
     },
     {
       "iteration": 2,
@@ -30,7 +30,7 @@
       "action": "ask_user",
       "tool_input": null,
       "tool_output": null,
-      "timestamp": "2026-12-02T17:11:11+02:00"
+      "timestamp": "2026-12-06T16:59:00+02:00"
     }
   ]
 }
