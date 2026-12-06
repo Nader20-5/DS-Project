@@ -6,62 +6,50 @@ from dotenv import load_dotenv
 from agent.logger import save_run_log
 
 
-def _get_message_text(msg) -> str:
-    if isinstance(msg, str):
-        return msg
+def _text(msg) -> str:
+    if isinstance(msg, tuple) and len(msg) >= 2:
+        return str(msg[1])
     if isinstance(msg, dict):
         return str(msg.get("content", ""))
-    if isinstance(msg, (tuple, list)) and len(msg) >= 2:
-        return str(msg[1])
     return str(getattr(msg, "content", msg))
 
 
 def run_turn(user_input: str, history: list | None = None) -> tuple[str, list, list]:
-    """Send one user message to agent.graph and return (answer, tool_logs, messages)."""
-    import agent.graph as graph_mod
+    """Run one user turn through agent.graph.graph and return (answer, tool_logs, messages)."""
+    from agent.graph import graph
 
-    history = list(history or [])
-
-    if callable(getattr(graph_mod, "run_agent", None)):
-        res = graph_mod.run_agent(user_input)
-        return res.get("answer", ""), res.get("tool_logs", []), history
-
-    compiled = getattr(graph_mod, "graph", None) or getattr(graph_mod, "app", None)
-    if compiled is None and callable(getattr(graph_mod, "build_graph", None)):
-        compiled = graph_mod.build_graph()
-
-    if compiled is None or not callable(getattr(compiled, "invoke", None)):
-        raise RuntimeError(
-            "agent/graph.py is not implemented yet (expected 'graph', 'app', 'build_graph()', or 'run_agent()')."
-        )
-
-    state = {
-        "messages": history + [("user", user_input)],
+    result = graph.invoke({
+        "messages": list(history or []) + [("user", user_input)],
         "iteration": 0,
         "tool_logs": [],
-    }
-    result = compiled.invoke(state)
+    })
     messages = result.get("messages", [])
-    answer = _get_message_text(messages[-1]) if messages else ""
+    answer = _text(messages[-1]) if messages else ""
     return answer, result.get("tool_logs", []), messages
+
+
+def _handle_query(user_input: str, history: list | None = None) -> tuple[list, int]:
+    try:
+        answer, logs, new_history = run_turn(user_input, history)
+    except Exception as exc:
+        print(f"\n[Agent Unavailable] {exc}\n")
+        return list(history or []), 1
+
+    print(f"\nAssistant:\n{answer}\n")
+    for entry in logs:
+        print(f"  [iter {entry['iteration']}] {entry['action']}")
+    if logs:
+        path = save_run_log(logs=logs, user_input=user_input, final_answer=answer)
+        print(f"[Saved log -> {path}]\n")
+    return new_history, 0
 
 
 def main() -> int:
     load_dotenv()
 
-    # Optional single-query mode: python app.py --query "..."
     if len(sys.argv) >= 3 and sys.argv[1] in {"--query", "-q"}:
-        query = " ".join(sys.argv[2:])
-        try:
-            answer, logs, _ = run_turn(query)
-        except Exception as exc:
-            print(f"[Agent Unavailable] {exc}")
-            return 1
-        print(f"\nAssistant:\n{answer}\n")
-        if logs:
-            path = save_run_log(logs=logs, user_input=query, final_answer=answer)
-            print(f"[Saved log -> {path}]")
-        return 0
+        _, code = _handle_query(" ".join(sys.argv[2:]))
+        return code
 
     print("=== Credit Risk Assessment Assistant (CLI) ===")
     print("Type 'exit' to quit or 'reset' to clear chat.\n")
@@ -84,18 +72,7 @@ def main() -> int:
             print("Chat cleared.\n")
             continue
 
-        try:
-            answer, logs, history = run_turn(user_input, history)
-        except Exception as exc:
-            print(f"\n[Agent Unavailable] {exc}\n")
-            continue
-
-        print(f"\nAssistant:\n{answer}\n")
-        for entry in logs:
-            print(f"  [iter {entry['iteration']}] {entry['action']}")
-        if logs:
-            path = save_run_log(logs=logs, user_input=user_input, final_answer=answer)
-            print(f"[Saved log -> {path}]\n")
+        history, _ = _handle_query(user_input, history)
 
 
 if __name__ == "__main__":

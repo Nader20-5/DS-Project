@@ -1,14 +1,14 @@
 {
   "scenario": "scenario_1_complete_data",
-  "mode": "harness (ml_tool=real, rag/graph/agent=stub)",
-  "timestamp": "2026-12-02T17:11:11+02:00",
+  "mode": "tools_direct (agent=unavailable)",
+  "timestamp": "2026-12-06T16:58:58+02:00",
   "user_input": "I am 35 years old, income 250000, 8 years employed, 20000 EDUCATION loan, no previous default.",
   "final_answer": "Risk: Low (prob=0.01). Advisory only.",
   "iterations_used": 3,
   "logs": [
     {
       "iteration": 1,
-      "reasoning": "Evaluate borrower credit risk",
+      "reasoning": "Evaluate credit risk",
       "action": "predict_credit_risk",
       "tool_input": {
         "age": 35,
@@ -32,36 +32,29 @@
           "previous_default": false
         }
       },
-      "timestamp": "2026-12-02T17:11:11+02:00"
+      "timestamp": "2026-12-06T16:58:58+02:00"
     },
     {
       "iteration": 2,
-      "reasoning": "Get required documents",
+      "reasoning": "Fetch required documents",
       "action": "query_loan_graph",
       "tool_input": {
         "loan_product": "Education Loan",
         "question_type": "documents"
       },
       "tool_output": {
-        "status": "ok",
-        "loan_product": "Education Loan",
-        "question_type": "documents",
-        "results": [
-          {
-            "item": "National ID",
-            "detail": null
-          }
-        ]
+        "status": "error",
+        "message": "Graph database unavailable"
       },
-      "timestamp": "2026-12-02T17:11:11+02:00"
+      "timestamp": "2026-12-06T16:58:58+02:00"
     },
     {
       "iteration": 3,
-      "reasoning": "Return risk and document list",
+      "reasoning": "Return risk and document guidance",
       "action": "final_answer",
       "tool_input": null,
       "tool_output": null,
-      "timestamp": "2026-12-02T17:11:11+02:00"
+      "timestamp": "2026-12-06T16:58:58+02:00"
     }
   ]
 }

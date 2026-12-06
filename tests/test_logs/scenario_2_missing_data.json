@@ -1,7 +1,7 @@
 {
   "scenario": "scenario_2_missing_data",
-  "mode": "harness (agent=stub)",
-  "timestamp": "2026-12-02T17:11:11+02:00",
+  "mode": "tools_direct (agent=unavailable)",
+  "timestamp": "2026-12-06T16:58:58+02:00",
   "user_input": "Can you assess my credit risk for a 50000 personal loan?",
   "final_answer": "Please provide your age, annual income, employment years, and whether you had a previous default.",
   "iterations_used": 1,
@@ -12,7 +12,7 @@
       "action": "ask_user",
       "tool_input": null,
       "tool_output": null,
-      "timestamp": "2026-12-02T17:11:11+02:00"
+      "timestamp": "2026-12-06T16:58:58+02:00"
     }
   ]
 }
