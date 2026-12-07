@@ -124,7 +124,42 @@ def _run_tool(tool_name: str, tool_args: dict) -> dict:
     except Exception as e:
         return {"status": "error", "message": str(e)}
 
+def _normalize_llm_args(tool_name: str, tool_args: dict) -> dict:
+    """Convert numeric/boolean strings emitted by small local LLMs into proper Python types."""
+    if not isinstance(tool_args, dict):
+        return tool_args
+    cleaned = dict(tool_args)
 
+    if tool_name == "predict_credit_risk":
+        for int_field in ("age", "credit_history_years"):
+            val = cleaned.get(int_field)
+            if isinstance(val, str) and val.strip().lstrip("-").isdigit():
+                cleaned[int_field] = int(val.strip())
+
+        for float_field in ("annual_income", "employment_years", "loan_amount", "interest_rate"):
+            val = cleaned.get(float_field)
+            if isinstance(val, str):
+                try:
+                    num = float(val.strip())
+                    if num == num and abs(num) != float("inf"):
+                        cleaned[float_field] = num
+                except ValueError:
+                    pass
+
+        val = cleaned.get("previous_default")
+        if isinstance(val, str):
+            low = val.strip().lower()
+            if low in ("true", "yes", "y", "1"):
+                cleaned["previous_default"] = True
+            elif low in ("false", "no", "n", "0"):
+                cleaned["previous_default"] = False
+
+    elif tool_name == "search_lending_policies":
+        val = cleaned.get("k")
+        if isinstance(val, str) and val.strip().lstrip("-").isdigit():
+            cleaned["k"] = int(val.strip())
+
+    return cleaned
 # Members 5: Tool node
 def tool_node(state: AgentState):
     last_message = state["messages"][-1]
@@ -133,7 +168,7 @@ def tool_node(state: AgentState):
 
     for tool_call in getattr(last_message, "tool_calls", []) or []:
         tool_name = tool_call["name"]
-        tool_args = tool_call.get("args") or {}
+        tool_args = _normalize_llm_args(tool_name, tool_call.get("args") or {})
 
         result = _run_tool(tool_name, tool_args)
 
